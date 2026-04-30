@@ -1,0 +1,39 @@
+{
+  "name": "signin-e2e-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E2E automatizacion Sign In - Cucumber + Playwright + TypeScript",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint src",
+    "serve:test-app": "http-server ./test-app -p 4173 -c-1 --silent",
+    "test": "cucumber-js -p default",
+    "test:cucumber": "cucumber-js -p default",
+    "test:headed": "cross-env HEADED=true cucumber-js -p default",
+    "test:p0": "cucumber-js -p p0",
+    "test:ci": "node scripts/run-ci.cjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^12.8.1",
+    "@cucumber/pretty-formatter": "^1.0.1",
+    "dotenv": "^16.4.5",
+    "playwright": "~1.59.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.15.0",
+    "globals": "^15.12.0",
+    "http-server": "^14.1.1",
+    "start-server-and-test": "^2.0.8",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.16.0",
+    "wait-on": "^8.0.1"
+  }
+}

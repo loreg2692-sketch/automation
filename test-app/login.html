@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Sign In - demo</title>
+<style>body{font-family:system-ui,sans-serif;max-width:28rem;margin:2rem auto;padding:0 1rem}label{display:block;margin-top:.75rem}input[type=password],input[type=text]{width:100%;padding:.4rem;box-sizing:border-box}button{margin-top:1rem;padding:.5rem 1rem}button:disabled{opacity:.5;cursor:not-allowed}#error-msg{color:#b00020}.field-error{outline:2px solid #b00020}</style>
+</head>
+<body>
+<main>
+<h1>Sign In</h1>
+<label for="username">Usuario o correo</label>
+<input id="username" type="text" name="username" autocomplete="username"/>
+<label for="password">Contraseña</label>
+<input id="password" type="password" name="password" autocomplete="current-password"/>
+<label for="remember" style="display:flex;align-items:center;gap:.5rem;margin-top:.75rem"><input id="remember" type="checkbox"/> Remember Me</label>
+<button type="button" id="signin" disabled aria-disabled="true">Sign In</button>
+<p id="error-msg" role="alert" hidden></p>
+</main>
+<script>
+var u=document.getElementById("username");
+var p=document.getElementById("password");
+var btn=document.getElementById("signin");
+var err=document.getElementById("error-msg");
+function toggleButton(){var ok=u.value.trim().length>0&&p.value.length>0;btn.disabled=!ok;btn.setAttribute("aria-disabled",!ok?"true":"false");}
+["input","keyup","paste"].forEach(function(evt){u.addEventListener(evt,toggleButton);});
+["input","keyup","paste"].forEach(function(evt){p.addEventListener(evt,toggleButton);});
+toggleButton();
+btn.addEventListener("click",function(){
+err.hidden=true;u.classList.remove("field-error");p.classList.remove("field-error");
+var user=u.value.trim();var pwd=p.value;
+if(!user){err.textContent="Campo usuario es requerido";err.hidden=false;u.classList.add("field-error");return;}
+if(!pwd){err.textContent="Campo contraseña es requerido";err.hidden=false;p.classList.add("field-error");return;}
+if(/<script|<img/i.test(user)){err.textContent="Credenciales inválidas";err.hidden=false;return;}
+if(user==="john.doe"&&pwd==="SecurePass@123"||user.toLowerCase()==="john.doe@example.com"&&pwd==="SecurePass@123"){
+document.cookie="session_demo=active; Path=/; SameSite=Lax";
+window.location.href="home.html";
+}else{err.textContent="Credenciales inválidas";err.hidden=false;p.value="";toggleButton();}
+});
+</script>
+</body>
+</html>
